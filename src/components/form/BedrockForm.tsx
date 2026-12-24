@@ -25,7 +25,7 @@ import {
   Group,
   Information,
   PackageVariant,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import {
   type Dispatch,
   memo,
@@ -35,7 +35,7 @@ import {
   useState,
 } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { SafeParseReturnType } from 'zod'
+import type { ZodSafeParseResult } from 'zod'
 import M3Switch from './M3Switch'
 import ResourceSelectSrc from './ResourceSelect'
 import submit from './submit'
@@ -52,7 +52,7 @@ export default function BedrockForm({
   api: MemeApi
   addLog: (log: BuildLog) => void
   shouldCensor: boolean
-  rawParams: SafeParseReturnType<unknown, SchemaType>
+  rawParams: ZodSafeParseResult<SchemaType>
 }) {
   const params = useMemo(() => {
     if (rawParams.success && rawParams.data.platform === 'bedrock') {
@@ -124,7 +124,7 @@ export default function BedrockForm({
     [getModulesInCollection, sfwModules],
   )
   const disabledModules = useMemo(
-    () => [...new Set([...getIncompatibleModulesInCollection()])],
+    () => [...new Set(getIncompatibleModulesInCollection())],
     [getIncompatibleModulesInCollection],
   )
 
@@ -221,7 +221,6 @@ export default function BedrockForm({
           disabledOptions={disabledModules}
           fixedOptions={fixedModules}
           label={t('form.resource.label')}
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           helper={t('form.resource.helper')!}
           prependIcon={<CubeUnfolded />}
           helpDoc="https://lakeus.xyz/wiki/%E6%A2%97%E4%BD%93%E4%B8%AD%E6%96%87/%E6%A8%A1%E5%9D%97%E5%88%97%E8%A1%A8"
@@ -236,7 +235,6 @@ export default function BedrockForm({
           // disabledOptions={disabledCollections}
           options={api.be_modules.collection}
           label={t('form.collections.label')}
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           helper={t('form.collections.helper')!}
           prependIcon={<Group />}
         />
@@ -334,7 +332,6 @@ export default function BedrockForm({
         >
           {t('form.modified')}
           {
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             new Intl.DateTimeFormat(t('metadata.dateLocale')!, {
               year: 'numeric',
               month: 'short',

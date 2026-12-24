@@ -2,8 +2,8 @@
   "compilerOptions": {
     "strict": true,
     "composite": true,
-    "moduleResolution": "node",
-    "module": "esnext"
+    "moduleResolution": "NodeNext",
+    "module": "NodeNext"
   },
   "include": ["vite.config.ts"]
 }

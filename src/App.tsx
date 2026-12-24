@@ -17,12 +17,6 @@ import { SnackbarProvider } from 'notistack'
 import { css } from '@emotion/react'
 import 'react-aspect-ratio/aspect-ratio.css'
 
-import i18n from 'i18next'
-import { initReactI18next } from 'react-i18next'
-import LanguageDetector from 'i18next-browser-languagedetector'
-import en from './locales/en.json'
-import zhHans from './locales/zh-hans.json'
-import zhMeme from './locales/zh-meme.json'
 
 import MemeAppBar from './components/template/AppBar'
 import TeahouseFooter from './components/template/Footer'
@@ -34,29 +28,7 @@ const DynamicNews = memo(lazy(() => import('./components/dialogs/DynamicNews')))
 import Form from './components/form/Form'
 
 // import SplashWrapper from './components/template/splash/SplashWrapper'
-void i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: {
-      en: {
-        main: en,
-      },
-      zhHans: {
-        main: zhHans,
-      },
-      zhMeme: {
-        main: zhMeme,
-      },
-    },
-    ns: ['main'],
-    defaultNS: 'main',
-    fallbackLng: ['zhHans', 'zhMeme', 'en'],
 
-    interpolation: {
-      escapeValue: false,
-    },
-  })
 
 const ENABLE_GEOIP_CENSORSHIP = true
 
@@ -187,7 +159,6 @@ function App() {
       try {
         let shouldCensorL = false
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         if (ENABLE_GEOIP_CENSORSHIP) {
           const geoip = (await (
             await fetch('https://api.ip.sb/geoip')
@@ -214,7 +185,6 @@ function App() {
 
   return (
     <div
-      // eslint-disable-next-line react/no-unknown-property
       css={css`
         color-scheme: ${mode === 'light' ? 'light' : 'dark'};
 

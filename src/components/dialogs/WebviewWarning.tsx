@@ -13,7 +13,7 @@ import {
   Alert as AlertIcon,
   Bug,
   Close,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import { useTranslation } from 'react-i18next'
 import { css } from '@emotion/react'
 
@@ -76,7 +76,7 @@ export default function WebviewWarning() {
             <Button
               variant="text"
               color="primary"
-              onClick={() => setDialogOpen(false)}
+              onClick={() => { setDialogOpen(false); }}
               startIcon={<Close />}
               sx={{ mr: 1 }}
             >

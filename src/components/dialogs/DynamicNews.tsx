@@ -16,7 +16,7 @@ import {
 import { AspectRatio } from 'react-aspect-ratio'
 import { css } from '@emotion/react'
 import { useState, useEffect } from 'react'
-import { Close, ArrowRight, Play } from '@teahouse-studios/mdi-material-ui'
+import { Close, ArrowRight, Play } from 'mdi-material-ui'
 import { useLocalStorage } from 'usehooks-ts'
 import MuiMarkdown from 'mui-markdown'
 
@@ -50,20 +50,20 @@ export default function DynamicNews() {
       .catch((e) => {
         console.error(e)
       })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
     if (!dialogOpen && news.id) {
       setNewsIgnored(news.id)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [dialogOpen])
 
   return (
     <Dialog
       open={dialogOpen}
-      onClose={() => setDialogOpen(false)}
+      onClose={() => { setDialogOpen(false); }}
       maxWidth="md"
     >
       <DialogTitle
@@ -112,16 +112,16 @@ export default function DynamicNews() {
                   ratio="16 / 9"
                   style={{
                     display: hideIFrame ? 'none' : 'block',
+                    overflow: 'hidden',
                   }}
                 >
                   <Box
                     component="iframe"
                     src={news.video}
                     sandbox="allow-scripts allow-same-origin"
-                    scrolling="no"
                     sx={{ border: 'none' }}
                     allow="autoplay; encrypted-media; fullscreen"
-                    onLoad={() => setHideIFrame(false)}
+                    onLoad={() => { setHideIFrame(false); }}
                   />
                 </AspectRatio>
               )}

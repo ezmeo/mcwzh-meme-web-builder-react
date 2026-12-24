@@ -26,7 +26,7 @@ import {
   Group,
   Information,
   SelectGroup,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import {
   type Dispatch,
   memo,
@@ -38,9 +38,9 @@ import {
 import { useTranslation } from 'react-i18next'
 import ResourceSelectSrc from './ResourceSelect'
 import submit from './submit'
-import { type SafeParseReturnType } from 'zod'
+import { type ZodSafeParseResult } from 'zod'
 import { type BuildLog, type MemeApi, schema, type SchemaType } from './types'
-import * as emojis from './emojis'
+import { versionModuleList, versionList } from './JavaVersions'
 import M3Switch from './M3Switch'
 
 const ResourceSelect = memo(ResourceSelectSrc)
@@ -54,7 +54,7 @@ export default function JavaForm({
   api: MemeApi
   addLog: (log: BuildLog) => void
   shouldCensor: boolean
-  rawParams: SafeParseReturnType<unknown, SchemaType>
+  rawParams: ZodSafeParseResult<SchemaType>
 }) {
   const params = useMemo(() => {
     if (rawParams.success && rawParams.data.platform === 'java') {
@@ -113,22 +113,7 @@ export default function JavaForm({
   }, [sfw])
 
   const versionModules = useMemo(() => {
-    return {
-      34: [],
-      32: [],
-      22: [],
-      18: [],
-      15: [],
-      13: ['version_1.19.4'],
-      12: ['version_1.19.3'],
-      9: ['version_1.19.2'],
-      8: ['version_1.18.2'],
-      7: ['version_1.17.1'],
-      6: ['version_1.16.5'],
-      5: ['version_1.12.2-1.15.2'],
-      4: ['version_1.12.2-1.15.2'],
-      3: ['version_1.12.2-1.15.2'],
-    }[gameVersion] as unknown as string[]
+    return versionModuleList[gameVersion] as unknown as string[]
   }, [gameVersion])
   const forceUseCompatible = gameVersion === 3
 
@@ -176,7 +161,7 @@ export default function JavaForm({
     ],
   )
   const fixedResourceModules = useMemo(
-    () => [...new Set([...getModulesInCollection(resourcePredicate)])],
+    () => [...new Set(getModulesInCollection(resourcePredicate))],
     [getModulesInCollection, resourcePredicate],
   )
   const fixedLanguageModules = useMemo(
@@ -187,12 +172,12 @@ export default function JavaForm({
   )
   const disabledResourceModules = useMemo(
     () => [
-      ...new Set([...getIncompatibleModulesInCollection(resourcePredicate)]),
+      ...new Set(getIncompatibleModulesInCollection(resourcePredicate)),
     ],
     [getIncompatibleModulesInCollection, resourcePredicate],
   )
   const disabledLanguageModules = useMemo(
-    () => [...new Set([...getIncompatibleModulesInCollection(langPredicate)])],
+    () => [...new Set(getIncompatibleModulesInCollection(langPredicate))],
     [getIncompatibleModulesInCollection, langPredicate],
   )
 
@@ -273,76 +258,7 @@ export default function JavaForm({
                 setGameVersion(e.target.value as number)
               }}
             >
-              {[
-                // {
-                //   version: '23w43a+',
-                //   format: 20,
-                //   caption: t('form.version.captions.snapshot'),
-                //   emoji: emojis.bat,
-                // },
-                {
-                  version: '1.21',
-                  format: 34,
-                  caption: t('form.version.captions.release'),
-                  emoji: emojis.oldKey,
-                },
-                {
-                  version: '1.20.5 - 1.20.6',
-                  format: 32,
-                  emoji: emojis.wolf,
-                },
-                {
-                  version: '1.20.3 - 1.20.4',
-                  format: 22,
-                  emoji: emojis.bat,
-                },
-                {
-                  version: '1.20.2',
-                  format: 18,
-                  emoji: emojis.moneyWithWings,
-                },
-                {
-                  version: '1.20 - 1.20.1',
-                  format: 15,
-                  emoji: emojis.monocleFace,
-                },
-                {
-                  version: '1.19.4',
-                  format: 13,
-                  emoji: emojis.cherryBlossom,
-                },
-                {
-                  version: '1.19.3',
-                  format: 12,
-                  emoji: emojis.camel,
-                },
-                {
-                  version: '1.19 - 1.19.2',
-                  format: 9,
-                  emoji: emojis.zipperMouthFace,
-                },
-                {
-                  version: '1.18 - 1.18.2',
-                  format: 8,
-                  emoji: emojis.snowCappedMountain,
-                },
-                { version: '1.17 - 1.17.1', format: 7, emoji: emojis.goat },
-                { version: '1.16.2 - 1.16.5', format: 6, emoji: emojis.boar },
-                { version: '1.15 - 1.16.1', format: 5, emoji: emojis.bee },
-                {
-                  version: '1.13 - 1.14.4',
-                  format: 4,
-                  emoji: emojis.coral,
-                  emoji2: emojis.panda,
-                },
-                {
-                  version: '1.11 - 1.12.2',
-                  format: 3,
-                  caption: t('form.version.captions.compatible'),
-                  emoji: emojis.llama,
-                  emoji2: emojis.rainbow,
-                },
-              ].map((i) => (
+              {versionList.map((i) => (
                 <MenuItem key={i.version} value={i.format}>
                   <Box
                     className="version-caption"
@@ -362,7 +278,6 @@ export default function JavaForm({
                     }}
                   >
                     {
-                      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                       i.emoji && (
                         <Box
                           sx={{
@@ -376,7 +291,6 @@ export default function JavaForm({
                       )
                     }
                     {
-                      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                       i.emoji2 && (
                         <Box
                           sx={{
@@ -398,7 +312,7 @@ export default function JavaForm({
                     sx={{ color: 'text.secondary', mr: 0, ml: 'auto' }}
                     hidden={!i.caption}
                   >
-                    {i.caption}
+                    {t(i.caption)}
                   </Typography>
                 </MenuItem>
               ))}
@@ -485,7 +399,6 @@ export default function JavaForm({
           disabledOptions={disabledResourceModules}
           fixedOptions={fixedResourceModules}
           label={t('form.resource.label')}
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           helper={t('form.resource.helper')!}
           prependIcon={<CubeUnfolded />}
           helpDoc="https://lakeus.xyz/wiki/%E6%A2%97%E4%BD%93%E4%B8%AD%E6%96%87/%E6%A8%A1%E5%9D%97%E5%88%97%E8%A1%A8"
@@ -507,7 +420,6 @@ export default function JavaForm({
           disabledOptions={disabledLanguageModules}
           fixedOptions={fixedLanguageModules}
           label={t('form.language.label')}
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           helper={t('form.language.helper')!}
           prependIcon={<Cog />}
         />
@@ -521,7 +433,6 @@ export default function JavaForm({
           fixedOptions={fixedCollections}
           options={api.je_modules.collection}
           label={t('form.collections.label')}
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
           helper={t('form.collections.helper')!}
           prependIcon={<Group />}
         />
@@ -618,7 +529,6 @@ export default function JavaForm({
         >
           {t('form.modified')}
           {
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             new Intl.DateTimeFormat(t('metadata.dateLocale')!, {
               year: 'numeric',
               month: 'short',

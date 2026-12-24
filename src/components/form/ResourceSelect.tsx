@@ -32,7 +32,7 @@ import {
   SortBoolAscendingVariant,
   SortBoolDescendingVariant,
   SortVariantRemove,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import {
   cloneElement,
   forwardRef,
@@ -113,7 +113,7 @@ export default function ResourceSelect(props: ResourceSelectProps) {
     onChange(handleFixedOption(selectedRef.current))
 
     setFixedSelected(props.fixedOptions ?? [])
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [props.fixedOptions])
 
   const selectHandler = useMemo(
@@ -124,7 +124,7 @@ export default function ResourceSelect(props: ResourceSelectProps) {
       onChange(newValue)
       selectedRef.current = newValue
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
     [],
   )
 
@@ -211,7 +211,6 @@ export default function ResourceSelect(props: ResourceSelectProps) {
               <TextField
                 key="searchTextField"
                 size="small"
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 placeholder={t('form.search')!}
                 fullWidth
                 sx={{ mr: 1 }}
@@ -459,7 +458,6 @@ const ResourceSelectItemSrc = forwardRef<
               }}
             >
               {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                 option.author && (
                   <ModuleLabel
                     icon={
@@ -467,7 +465,6 @@ const ResourceSelectItemSrc = forwardRef<
                     }
                     title={t('form.author')}
                     content={option.author.join(
-                      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                       t('metadata.ideographicComma')!,
                     )}
                   />
@@ -490,7 +487,6 @@ const ResourceSelectItemSrc = forwardRef<
                   color="error.main"
                   title={t('form.incompatible')}
                   content={option.incompatible_with.join(
-                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                     t('metadata.ideographicComma')!,
                   )}
                 />

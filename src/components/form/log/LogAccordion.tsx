@@ -26,7 +26,7 @@ import {
   ContentCopy,
   Close,
   ZipBox,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import { useState, forwardRef, type ForwardedRef, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AdType, useAd } from '../../../hooks/useAd'
@@ -66,11 +66,11 @@ const LogAccordion = forwardRef(
         key={log.time}
         expanded={log.expanded}
         ref={ref}
-        TransitionProps={{ unmountOnExit: true }}
+        slotProps={{transition:{unmountOnExit:true}}}
       >
         <AccordionSummary
           expandIcon={<ChevronDown />}
-          onClick={() => setManualExpanded(!log.expanded)}
+          onClick={() => { setManualExpanded(!log.expanded); }}
         >
           <Box
             sx={{
@@ -112,8 +112,7 @@ const LogAccordion = forwardRef(
                 }}
               >
                 {
-                  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-                  new Intl.DateTimeFormat(t('metadata.dateLocale')!, {
+                  new Intl.DateTimeFormat(t('metadata.dateLocale'), {
                     year: 'numeric',
                     month: 'short',
                     day: 'numeric',
@@ -181,10 +180,8 @@ const LogAccordion = forwardRef(
             </Box>
             <Collapse
               collapsedSize={`${
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion, @typescript-eslint/no-non-null-asserted-optional-chain
                 logRef.current?.scrollHeight! < 250
-                  ? // eslint-disable-next-line @typescript-eslint/no-non-null-assertion, @typescript-eslint/no-non-null-asserted-optional-chain
-                    logRef.current?.scrollHeight!
+                  ? logRef.current?.scrollHeight!
                   : 250
               }px`}
               in={fullLogExpanded}
@@ -221,7 +218,7 @@ const LogAccordion = forwardRef(
                           left: '1.5rem',
                         },
                         '&:hover': {
-                          backgroundColor: `${theme.palette.action.hover}`,
+                          backgroundColor: theme.palette.action.hover,
                         },
                       }}
                       color={
@@ -233,15 +230,15 @@ const LogAccordion = forwardRef(
                           debug: 'text.secondary',
                           default: 'text.primary',
                         }[
-                          line.toLowerCase().match(/ {4}/)
+                          (/ {4}/.exec(line.toLowerCase()))
                             ? 'debug'
-                            : line.toLowerCase().match(/(fail|error)/)
+                            : (/(fail|error)/.exec(line.toLowerCase()))
                               ? 'error'
-                              : line.toLowerCase().match(/(warn)/)
+                              : (/(warn)/.exec(line.toLowerCase()))
                                 ? 'warning'
-                                : line.toLowerCase().match(/(success|succeed)/)
+                                : (/(success|succeed)/.exec(line.toLowerCase()))
                                   ? 'success'
-                                  : line.toLowerCase().match(/(info)/)
+                                  : (/(info)/.exec(line.toLowerCase()))
                                     ? 'info'
                                     : 'default'
                         ]
@@ -368,7 +365,6 @@ const LogAccordion = forwardRef(
                 </Box>
                 <DownloadCard
                   actionProps={{
-                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                     href: log.downloadUrl!,
                     rel: 'noopener noreferrer',
                     target: '_blank',
@@ -376,15 +372,12 @@ const LogAccordion = forwardRef(
                       if (allowTracking)
                         window.gtag('event', 'download', {
                           eventType: log.platform,
-                          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                           eventLabel: new URL(log.downloadUrl!).pathname,
                         })
                     },
                   }}
                   name={
-                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                     new URL(log.downloadUrl!).pathname.split('/')[
-                      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                       new URL(log.downloadUrl!).pathname.split('/').length - 1
                     ]
                   }
@@ -394,9 +387,7 @@ const LogAccordion = forwardRef(
                   icon={ZipBox}
                   highlighted
                   share={{
-                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                     file: log.downloadUrl!,
-                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                     params: log.share!,
                     brotli,
                   }}

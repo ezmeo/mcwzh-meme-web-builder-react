@@ -23,7 +23,7 @@ import {
   CollapseAll,
   Copyright,
   ExpandAll,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import {
   useState,
   useEffect,
@@ -46,7 +46,7 @@ import LogAccordion from './log/LogAccordion'
 import SponsorsList from '../sponsor/SponsorsList'
 import type { MemeApi, BuildLog, SchemaType } from './types'
 import { schema } from './types'
-import fakeApiData from './fakeApiData'
+import fakeApiData from '../../fakeApiData'
 import endpoint from '../../api'
 import { useLocalStorage } from 'usehooks-ts'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -57,7 +57,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group'
 import CollapseTransition from '../template/CollapseTransition'
 import LicenseDialog from '../dialogs/LicenseDialog'
 import brotliPromise, { type BrotliWasmType } from 'brotli-wasm'
-import type { SafeParseSuccess } from 'zod'
+import type { ZodSafeParseSuccess } from 'zod'
 
 export default function Form(props: { shouldCensor: boolean }) {
   const { t } = useTranslation()
@@ -94,7 +94,6 @@ export default function Form(props: { shouldCensor: boolean }) {
       ref?.removeEventListener('click', listener)
     }
   }, [])
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   const [swiper, setSwiper] = useState<SwiperType>()
 
   const load = async () => {
@@ -176,7 +175,7 @@ export default function Form(props: { shouldCensor: boolean }) {
     const extracted = extractHash()
     let parsed = schema.safeParse(extracted)
     if (!parsed.success) {
-      parsed = schema.safeParse({}) as unknown as SafeParseSuccess<SchemaType>
+      parsed = schema.safeParse({}) as unknown as ZodSafeParseSuccess<SchemaType>
     }
     setTab(
       location.hash.length > 1
@@ -187,7 +186,7 @@ export default function Form(props: { shouldCensor: boolean }) {
     )
 
     return parsed
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [brotli])
 
   const slideChange = (index: number) => {
@@ -228,7 +227,6 @@ export default function Form(props: { shouldCensor: boolean }) {
         sx={{
           display: 'flex',
           justifyContent: 'center',
-          // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
           alignItems: apiError || !api ? 'center' : 'start',
           flexWrap: 'wrap',
         }}
@@ -315,7 +313,6 @@ export default function Form(props: { shouldCensor: boolean }) {
                   <SwiperSlide>
                     <TabPanel>
                       <JavaForm
-                        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                         api={api!}
                         addLog={addLog}
                         shouldCensor={props.shouldCensor}
@@ -326,7 +323,6 @@ export default function Form(props: { shouldCensor: boolean }) {
                   <SwiperSlide>
                     <TabPanel>
                       <BedrockForm
-                        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                         api={api!}
                         addLog={addLog}
                         shouldCensor={props.shouldCensor}
@@ -348,7 +344,6 @@ export default function Form(props: { shouldCensor: boolean }) {
             setLogs={setLogs}
             logs={logs}
             logsExpired={logsExpired}
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             brotli={brotli!}
           />
         </CollapseTransition>

@@ -18,7 +18,7 @@ import {
   Close,
   ContentCopy,
   ShareVariant,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import { useTranslation } from 'react-i18next'
 import { useSnackbar } from 'notistack'
 import type { SchemaType } from '../types'

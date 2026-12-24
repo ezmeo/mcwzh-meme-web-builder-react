@@ -84,7 +84,6 @@ export default async function submit(
       })
     }
   }
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (navigator.vibrate) {
     navigator.vibrate(300)
   }

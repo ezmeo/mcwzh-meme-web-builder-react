@@ -21,8 +21,9 @@ import {
   LightningBolt,
   Lock,
   Script,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import Logo from '../../assets/logo.svg'
+import React from 'react'
 
 export default function TeahouseFooter() {
   const theme = createTheme({
@@ -250,7 +251,7 @@ function LinkButton({
 }: {
   children: ReactNode
   href: string
-  icon?: JSX.Element
+  icon?: React.JSX.Element
 }) {
   return (
     <Box

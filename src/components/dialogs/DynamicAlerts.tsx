@@ -1,7 +1,7 @@
 import { IconButton } from '@mui/material'
 import { useSnackbar, type SnackbarKey } from 'notistack'
 import { Fragment, useEffect } from 'react'
-import { Close } from '@teahouse-studios/mdi-material-ui'
+import { Close } from 'mdi-material-ui'
 import { useLocalStorage } from 'usehooks-ts'
 
 interface Alert {
@@ -35,7 +35,7 @@ export default function DynamicAlerts() {
               dangerouslySetInnerHTML={{
                 __html: alert.emoji
                   ? alert.emoji + '&nbsp;' + alert.message
-                  : '' + alert.message,
+                  : alert.message,
               }}
             ></span>,
             {
@@ -49,7 +49,7 @@ export default function DynamicAlerts() {
               action: (key) => (
                 <Fragment>
                   <IconButton
-                    onClick={() => dismissAlert(key, alert.name)}
+                    onClick={() => { dismissAlert(key, alert.name); }}
                     sx={{ filter: 'invert(1)' }}
                   >
                     <Close />
@@ -63,7 +63,7 @@ export default function DynamicAlerts() {
       .catch((e) => {
         console.error(e)
       })
-  }, [])
+  })
 
   return <></>
 }

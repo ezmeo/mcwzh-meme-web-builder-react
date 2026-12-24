@@ -19,12 +19,13 @@ import {
   Translate,
   ChevronDown,
   DotsVertical,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import { useTranslation } from 'react-i18next'
 import mcbbsLogo from '../../assets/mcbbs.svg'
 import githubMark from '../../assets/github-mark.svg'
 import githubLogo from '../../assets/github-logo.svg'
 import SponsorButton from '../sponsor/SponsorButton'
+import React from 'react'
 
 export default function MemeAppBar() {
   const { t } = useTranslation()
@@ -166,7 +167,7 @@ function BarLinks({ sx }: { sx: SxProps | undefined }) {
 
 interface CompositeMenuProps {
   children: ReactNode
-  icon?: JSX.Element
+  icon?: React.JSX.Element
   items: {
     name: string
     href: string
@@ -236,8 +237,8 @@ function LangMenu() {
   const { t, i18n } = useTranslation()
 
   const options: Option[] = [
-    { name: '简体中文', value: 'zhHans' },
-    { name: '梗体中文', value: 'zhMeme' },
+    { name: '简体中文', value: 'zh-Hans' },
+    { name: '梗体中文', value: 'zh-Meme' },
     { name: 'English', value: 'en' },
   ]
 
@@ -260,7 +261,10 @@ function LangMenu() {
     option: Option,
   ) => {
     setSelectedItem(option)
-    await i18n.changeLanguage(option.value)
+    await i18n.changeLanguage(option.value,(err)=>{
+      if(err) console.log("something went wrong")
+
+    })
     setAnchorEl(null)
   }
 

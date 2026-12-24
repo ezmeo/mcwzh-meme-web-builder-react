@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/consistent-indexed-object-style */
 import {
   Card,
   CardContent,
@@ -17,7 +16,7 @@ import {
   Dice6,
   FormatQuoteOpen,
   MessageText,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import { useTranslation } from 'react-i18next'
 import { useState, useEffect, createElement } from 'react'
 import SponsorButton from './SponsorButton'
@@ -60,12 +59,10 @@ export default function QuoteAd() {
       .catch((e) => {
         console.error(e)
       })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
     roll()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [msgs])
 
   return (

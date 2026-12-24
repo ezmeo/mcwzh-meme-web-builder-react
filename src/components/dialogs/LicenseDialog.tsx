@@ -20,7 +20,7 @@ import {
   SourceFork,
   TextShort,
   Trademark,
-} from '@teahouse-studios/mdi-material-ui'
+} from 'mdi-material-ui'
 import { type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
@@ -30,7 +30,7 @@ export default function LicenseDialog(props: {
 }) {
   const { t } = useTranslation()
   return (
-    <Dialog maxWidth="md" open={props.open} onClose={() => props.close()}>
+    <Dialog maxWidth="md" open={props.open} onClose={() => { props.close(); }}>
       <DialogTitle
         sx={{
           display: 'flex',
